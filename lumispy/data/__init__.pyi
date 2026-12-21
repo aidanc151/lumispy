@@ -16,15 +16,20 @@
 # You should have received a copy of the GNU General Public License
 # along with LumiSpy. If not, see <https://www.gnu.org/licenses/#GPL>.
 
-from .data_utils import asymmetric_peak_map, nanoparticles
 from ._optical_constants import (
     supported_optical_constants,
     list_optical_constants,
     load_optical_constants,
 )
+from .data_utils import (
+    asymmetric_peak_map,
+    ingan_hyperspectral_map,
+    nanoparticles,
+)
 
 __all__ = [
     "asymmetric_peak_map",
+    "ingan_hyperspectral_map",
     "nanoparticles",
     "supported_optical_constants",
     "list_optical_constants",
