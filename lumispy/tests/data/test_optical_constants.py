@@ -80,7 +80,7 @@ def test_load_optical_constants(name):
     assert np.all(axis.axis > 0)
     assert np.all(np.diff(axis.axis) > 0)
 
-    for item in ("material", "reference", "data_kind"):
+    for item in ("material", "reference", "dataset_type"):
         value = getattr(metadata, item)
         assert isinstance(value, str)
         assert value

@@ -97,7 +97,7 @@ def test_palik_data_are_used_as_permittivity():
     )
 
     expected = optical_data.data[index]
-    assert optical_data.metadata.OpticalConstants.data_kind == "relative_permittivity"
+    assert optical_data.metadata.OpticalConstants.dataset_type == "relative_permittivity"
     assert_allclose(interpolated, expected, rtol=1e-13, atol=0)
     assert not np.isclose(interpolated[0], expected**2)
 
@@ -115,7 +115,7 @@ def test_n_and_k_data_are_converted_to_permittivity():
 
     expected = optical_data.data[index] ** 2
     assert (
-        optical_data.metadata.OpticalConstants.data_kind == "complex_refractive_index"
+        optical_data.metadata.OpticalConstants.dataset_type == "complex_refractive_index"
     )
     assert_allclose(interpolated, expected, rtol=1e-13, atol=0)
 
@@ -171,7 +171,7 @@ def test_invalid_custom_optical_axis(coordinates, match):
         np.array([-5 + 2j, -2 + 1j, -7 + 3j]),
         axes=[{"axis": coordinates, "name": "Wavelength", "units": "nm"}],
     )
-    optical.metadata.set_item("OpticalConstants.data_kind", "relative_permittivity")
+    optical.metadata.set_item("OpticalConstants.dataset_type", "relative_permittivity")
     with pytest.raises(ValueError, match=match):
         transition_radiation_nm(material_dataset=optical, spectral_axis=[450, 500])
 
@@ -238,7 +238,7 @@ def test_reference_probability():
         np.array([-5 + 2j, -5 + 2j]),
         axes=[{"axis": [400., 600.], "name": "Wavelength", "units": "nm"}],
     )
-    optical.metadata.set_item("OpticalConstants.data_kind", "relative_permittivity")
+    optical.metadata.set_item("OpticalConstants.dataset_type", "relative_permittivity")
     spectrum, angular = transition_radiation_nm(
         electron_energy=20, material_dataset=optical, angular_axis=(0, 90, 91),
         spectral_axis=[400., 600.], return_angle_resolved=True,

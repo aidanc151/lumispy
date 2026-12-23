@@ -23,19 +23,19 @@ The complex signal data represent either:
 The following metadata identify the complex data representation:
 
 ```text
-OpticalConstants.data_kind
+OpticalConstants.dataset_type
 ```
 
 The complex signal data can represent either:
 ```text
-data_kind:      "complex_refractive_index"
+dataset_type:      "complex_refractive_index"
 data:  "n + ik"
 ```
 
 or
 
 ```
-data_kind: "relative_permittivity"
+dataset_type: "relative_permittivity"
 data: "epsilon_real + i * epsilon_imag"
 ```
 

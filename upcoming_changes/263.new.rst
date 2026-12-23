@@ -1,1 +1,1 @@
-Add transition-radiation modelling and bundled optical constants, including helpers to list, load and import optical-constants datasets.
+Add :func:`~lumispy.utils.transition_radiation_nm` for transition-radiation modelling and bundled optical constants, including helpers to list, load and import optical-constants datasets.

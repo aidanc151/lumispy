@@ -48,7 +48,7 @@ def _assert_signal(
     expected_axis,
     expected_data,
     *,
-    data_kind,
+    dataset_type,
     quantity,
     axis_name="wavelength",
     axis_units="µm",
@@ -69,7 +69,7 @@ def _assert_signal(
     assert metadata.reference == "Test reference"
     assert not hasattr(metadata, "spectral_variable")
     assert not hasattr(metadata, "spectral_unit")
-    assert metadata.data_kind == data_kind
+    assert metadata.dataset_type == dataset_type
     assert signal.metadata.Signal.quantity == quantity
     assert signal.metadata.General.title == (
         f"Test material {quantity.lower()} - Test reference"
@@ -93,7 +93,7 @@ def test_combined_n_and_k_are_converted_to_signal(tmp_path, monkeypatch):
         signal,
         expected_axis=[0.5, 0.7],
         expected_data=[1.5 + 0.1j, 2.0 + 0.2j],
-        data_kind="complex_refractive_index",
+        dataset_type="complex_refractive_index",
         quantity="Complex refractive index",
     )
 
@@ -115,7 +115,7 @@ def test_separate_n_and_k_are_converted_to_signal(tmp_path, monkeypatch):
         signal,
         expected_axis=[0.5, 0.7],
         expected_data=[1.5 + 0.1j, 2.0 + 0.2j],
-        data_kind="complex_refractive_index",
+        dataset_type="complex_refractive_index",
         quantity="Complex refractive index",
     )
 
@@ -144,7 +144,7 @@ def test_combined_permittivity_is_converted_to_signal(tmp_path, monkeypatch):
         signal,
         expected_axis=[1.0, 3.0],
         expected_data=[-4.0 + 0.2j, -2.0 + 0.4j],
-        data_kind="relative_permittivity",
+        dataset_type="relative_permittivity",
         quantity="Relative permittivity",
         axis_name="Photon energy",
         axis_units="eV",

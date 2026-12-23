@@ -319,15 +319,15 @@ def _interpolate_permittivity(
         optical_data.data.imag,
     )
 
-    if optical_data.metadata.OpticalConstants.data_kind == "complex_refractive_index":
+    if optical_data.metadata.OpticalConstants.dataset_type == "complex_refractive_index":
         return (interpolated_first + 1j * interpolated_second) ** 2
 
-    if optical_data.metadata.OpticalConstants.data_kind == "relative_permittivity":
+    if optical_data.metadata.OpticalConstants.dataset_type == "relative_permittivity":
         return interpolated_first + 1j * interpolated_second
 
     raise ValueError(
         f"Unknown optical-data representation "
-        f"{optical_data.metadata.OpticalConstants.data_kind!r}."
+        f"{optical_data.metadata.OpticalConstants.dataset_type!r}."
     )
 
 
@@ -606,11 +606,11 @@ def optical_constants_to_signal(dataset):
 
     if dataset["representation"] == "n_k":
         signal.metadata.set_item(
-            "OpticalConstants.data_kind", "complex_refractive_index"
+            "OpticalConstants.dataset_type", "complex_refractive_index"
         )
         signal.metadata.set_item("Signal.quantity", "Complex refractive index")
     elif dataset["representation"] == "epsilon":
-        signal.metadata.set_item("OpticalConstants.data_kind", "relative_permittivity")
+        signal.metadata.set_item("OpticalConstants.dataset_type", "relative_permittivity")
         signal.metadata.set_item("Signal.quantity", "Relative permittivity")
 
     title = (

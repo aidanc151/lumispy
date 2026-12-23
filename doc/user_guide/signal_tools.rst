@@ -229,7 +229,7 @@ names or :func:`~lumispy.data.supported_optical_constants` to obtain them as a
 tuple. Load a dataset with :func:`~lumispy.data.load_optical_constants`.
 
 The dataset's signal-axis name and units specify wavelength (nm or µm) or
-photon energy (eV); ``OpticalConstants.data_kind`` identifies whether the
+photon energy (eV); ``OpticalConstants.dataset_type`` identifies whether the
 complex values are refractive indices or relative permittivities. See the
 ``lumispy/data/optical_constants/README.md`` file for the text-file import
 format and :func:`~lumispy.utils.optical_constants_to_signal` for conversion to a signal object.

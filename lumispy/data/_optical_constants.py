@@ -56,7 +56,7 @@ def load_optical_constants(name):
     """Load bundled optical constants as a HyperSpy ``ComplexSignal1D``.
 
     The spectral coordinate and unit are stored on the signal axis. The
-    ``OpticalConstants.data_kind`` metadata identifies the complex data as
+    ``OpticalConstants.dataset_type`` metadata identifies the complex data as
     either a refractive index or a relative permittivity.
 
     Parameters
